@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:map="http://android.com"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:layout_width="409dp"
+        android:layout_height="729dp"
+        android:orientation="vertical"
+        tools:ignore="MissingConstraints"
+        tools:layout_editor_absoluteX="1dp"
+        tools:layout_editor_absoluteY="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/imageView"
+                android:layout_width="208dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                app:srcCompat="@drawable/altar" />
+        </LinearLayout>
+
+        <com.google.android.gms.maps.MapView
+            android:id="@+id/map"
+            android:layout_width="match_parent"
+            android:layout_height="136dp"
+            map:cameraTargetLat="-23.5505"
+            map:cameraTargetLng="-46.6333"
+            map:cameraZoom="12" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/btEventos"
+            android:layout_width="105dp"
+            android:layout_height="50dp"
+            android:gravity="top"
+            android:text="Eventos"
+            android:textColor="#666666"
+            app:chipIcon="@drawable/iccalendar"
+            app:iconGravity="top" />
+
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
