@@ -42,4 +42,6 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+    // biblioteca do mapa
+    implementation("org.osmdroid:osmdroid-android:6.1.18")
 }

@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.BIMProjetoTelasEstaticas" parent="Theme.Material3.DayNight.NoActionBar">
+    <!-- Força Modo Claro mesmo se o sistema operacional estiver em Modo Noturno. -->
+    <style name="Base.Theme.BIMProjetoTelasEstaticas" parent="Theme.Material3.Light.NoActionBar">
         <!-- Customize your dark theme here. -->
         <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
     </style>
