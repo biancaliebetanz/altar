@@ -7,6 +7,7 @@
     android:background="#F2F2F2"
     android:orientation="vertical">
 
+    <!-- Cabeçalho -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -68,6 +69,7 @@
         </LinearLayout>
     </LinearLayout>
 
+    <!-- Abas -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -81,6 +83,7 @@
             android:orientation="vertical">
 
             <com.google.android.material.button.MaterialButton
+                android:id="@+id/abaParoquiaAdmin"
                 style="@style/Widget.MaterialComponents.Button.TextButton"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
@@ -92,6 +95,7 @@
                 android:textSize="11sp" />
 
             <View
+                android:id="@+id/indicadorParoquiaAdmin"
                 android:layout_width="match_parent"
                 android:layout_height="2dp"
                 android:layout_marginStart="8dp"
@@ -100,17 +104,34 @@
 
         </LinearLayout>
 
-        <com.google.android.material.button.MaterialButton
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+        <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:minWidth="0dp"
-            android:padding="0dp"
-            android:text="Eventos"
-            android:textAllCaps="false"
-            android:textColor="#696985"
-            android:textSize="11sp" />
+            android:orientation="vertical">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/abaEventosAdmin"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:minWidth="0dp"
+                android:padding="0dp"
+                android:text="Eventos"
+                android:textAllCaps="false"
+                android:textColor="#696985"
+                android:textSize="11sp" />
+
+            <View
+                android:id="@+id/indicadorEventosAdmin"
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:background="#D93644"
+                android:visibility="invisible" />
+
+        </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
             style="@style/Widget.MaterialComponents.Button.TextButton"
@@ -138,7 +159,9 @@
 
     </LinearLayout>
 
+    <!-- Conteúdo da aba Paróquia -->
     <ScrollView
+        android:id="@+id/conteudoParoquiaAdmin"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -273,8 +296,8 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:minHeight="44dp"
                             android:gravity="center_vertical"
+                            android:minHeight="44dp"
                             android:padding="12dp"
                             android:text="Paróquia Nossa Senhora Aparecida"
                             android:textColor="#34346B"
@@ -304,8 +327,8 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:minHeight="44dp"
                             android:gravity="center_vertical"
+                            android:minHeight="44dp"
                             android:padding="12dp"
                             android:text="R. das Flores, 120 — Centro"
                             android:textColor="#34346B"
@@ -335,8 +358,8 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:minHeight="44dp"
                             android:gravity="center_vertical"
+                            android:minHeight="44dp"
                             android:padding="12dp"
                             android:text="(11) 3333-1111"
                             android:textColor="#34346B"
@@ -407,77 +430,121 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#E1E0E9"
+                app:strokeWidth="1dp">
 
-
-                <com.google.android.material.card.MaterialCardView
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    app:cardBackgroundColor="#FFFFFF"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="0dp"
-                    app:strokeColor="#E1E0E9"
-                    app:strokeWidth="1dp">
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-                    <LinearLayout
+                    <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="16dp">
+                        android:text="DADOS PIX"
+                        android:textColor="#696985"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="CNPJ"
+                        android:textColor="#696985"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        app:cardBackgroundColor="#F2F2F2"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="#E1E0E9"
+                        app:strokeWidth="1dp">
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="DADOS PIX"
-                            android:textColor="#696985"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
+                            android:gravity="center_vertical"
+                            android:minHeight="44dp"
+                            android:padding="12dp"
+                            android:text="00.000.000/0000-00"
+                            android:textColor="#34346B"
+                            android:textSize="14sp" />
 
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="14dp"
-                            android:text="CNPJ"
-                            android:textColor="#696985"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
+                    </com.google.android.material.card.MaterialCardView>
 
-                        <com.google.android.material.card.MaterialCardView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            app:cardBackgroundColor="#F2F2F2"
-                            app:cardCornerRadius="12dp"
-                            app:cardElevation="0dp"
-                            app:strokeColor="#E1E0E9"
-                            app:strokeWidth="1dp">
+                    <ImageView
+                        android:layout_width="160dp"
+                        android:layout_height="160dp"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="16dp"
+                        android:contentDescription="QR code ilustrativo do Pix"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/qrcodepix" />
 
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:minHeight="44dp"
-                                android:gravity="center_vertical"
-                                android:padding="12dp"
-                                android:text="00.000.000/0000-00"
-                                android:textColor="#34346B"
-                                android:textSize="14sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                        </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </ScrollView>
 
-                        <ImageView
-                            android:layout_width="160dp"
-                            android:layout_height="160dp"
-                            android:layout_gravity="center_horizontal"
-                            android:layout_marginTop="16dp"
-                            android:contentDescription="QR code ilustrativo do Pix"
-                            android:scaleType="fitCenter"
-                            android:src="@drawable/qrcodepix" />
+    <!-- Conteúdo da aba Eventos -->
+    <ScrollView
+        android:id="@+id/conteudoEventosAdmin"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:visibility="gone">
 
-                    </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="14dp">
 
-                </com.google.android.material.card.MaterialCardView>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="4 eventos cadastrados"
+                    android:textColor="#696985"
+                    android:textSize="12sp" />
 
+                <com.google.android.material.button.MaterialButton
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:text="+ Novo evento"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    app:backgroundTint="#D93644"
+                    app:cornerRadius="12dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/listaEventosAdmin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
 
         </LinearLayout>
     </ScrollView>
