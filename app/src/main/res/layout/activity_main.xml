@@ -14,6 +14,7 @@
         android:gravity="fill"
         android:orientation="vertical"
         android:padding="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
         tools:ignore="MissingConstraints">
 
         <LinearLayout
@@ -72,209 +73,122 @@
                 android:backgroundTint="#D93644"
                 android:text="Próximo"
                 android:textColorLink="@color/black" />
+
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/tvTituloEvento"
-            android:layout_width="79dp"
-            android:layout_height="31dp"
-            android:drawablePadding="6dp"
-            android:gravity="center_vertical"
-            android:text="Eventos"
-            android:textColor="#2A2859"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            tools:layout_editor_absoluteX="314dp"
-            tools:layout_editor_absoluteY="29dp" />
-
-        <HorizontalScrollView
-            android:id="@+id/scrollFiltros"
-            android:layout_width="match_parent"
+        <Space
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:scrollbars="none"
-            tools:layout_editor_absoluteX="1dp"
-            tools:layout_editor_absoluteY="125dp">
-
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/chipGroupFiltros"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:singleLine="true"
-                app:singleSelection="true">
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chTodos"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:checked="true"
-                    android:text="Todos"
-                    android:textStyle="bold" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chMissa"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Missa"
-                    android:textStyle="bold" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chRetiro"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Retiro"
-                    android:textStyle="bold" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chAdoracao"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Adoração"
-                    android:textStyle="bold" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chNovena"
-                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Novena"
-                    android:textStyle="bold" />
-
-            </com.google.android.material.chip.ChipGroup>
-        </HorizontalScrollView>
-
-        <ScrollView
-            android:id="@+id/scrollListaEventos"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:contentDescription="Lista de eventos disponíveis"
-            tools:layout_editor_absoluteX="1dp"
-            tools:layout_editor_absoluteY="180dp">
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:padding="8dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="8dp">
-
-                    <com.google.android.material.card.MaterialCardView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="12dp"
-                        app:cardCornerRadius="16dp"
-                        app:cardElevation="2dp"
-                        app:strokeColor="#E0E0E0"
-                        app:strokeWidth="1dp">
-
-                    </com.google.android.material.card.MaterialCardView>
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp"
-                    tools:layout_editor_absoluteX="-1dp"
-                    tools:layout_editor_absoluteY="208dp">
-
-                    <com.google.android.material.chip.Chip
-                        style="@style/Widget.MaterialComponents.Chip.Action"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Missa"
-                        android:textColor="#FFFFFF"
-                        android:textStyle="bold"
-                        app:chipBackgroundColor="#D93644" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Missa de Cura e Libertação"
-                        android:textColor="#2A2859"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text=" Domingo, 15 de Outubro • 19:00"
-                        android:textColor="#666666"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text=" Paróquia São José"
-                        android:textColor="#888888"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
-
-            </LinearLayout>
-        </ScrollView>
+            android:layout_weight="1" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="100dp"
-            android:layout_gravity="center"
-            android:divider="@drawable/outline_align_justify_space_around_24"
-            android:dividerPadding="10dp"
+            android:clipToPadding="true"
             android:gravity="center_vertical"
+            android:isScrollContainer="true"
             android:orientation="horizontal"
-            android:showDividers="middle">
+            android:padding="0dp">
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnChipVertical"
+                android:id="@+id/btnMapa"
                 style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="160dp"
-                android:layout_height="80dp"
+                android:layout_width="80dp"
+                android:layout_height="60dp"
                 android:outlineProvider="none"
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="12dp"
                 android:text="Mapa"
                 android:textColor="#D93644"
                 android:textColorLink="#D93644"
+                android:textSize="12dp"
                 app:cornerRadius="16dp"
                 app:icon="@drawable/mapa"
                 app:iconGravity="top"
-                app:iconPadding="4dp"
-                app:iconSize="24dp"
+                app:iconPadding="2dp"
+                app:iconSize="12dp"
                 app:iconTint="#D93644"
-                app:strokeColor="#AFAFAF" />
+                app:strokeWidth="0dp" />
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnChipVertical2"
+                android:id="@+id/btnEventos"
                 style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="160dp"
-                android:layout_height="80dp"
+                android:layout_width="80dp"
+                android:layout_height="60dp"
                 android:outlineProvider="none"
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="12dp"
                 android:text="Eventos"
                 android:textColor="#D93644"
                 android:textColorLink="#D93644"
+                android:textSize="12dp"
                 app:cornerRadius="16dp"
                 app:icon="@drawable/iccalendar"
                 app:iconGravity="top"
-                app:iconPadding="4dp"
-                app:iconSize="24dp"
+                app:iconPadding="2dp"
+                app:iconSize="12dp"
                 app:iconTint="#D93644"
-                app:strokeColor="#AFAFAF" />
+                app:strokeWidth="0dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnChipVertical3"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="80dp"
+                android:layout_height="60dp"
+                android:outlineProvider="none"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="12dp"
+                android:text="Rezar"
+                android:textColor="#D93644"
+                android:textColorLink="#D93644"
+                android:textSize="12dp"
+                app:cornerRadius="16dp"
+                app:icon="@drawable/biblia"
+                app:iconGravity="top"
+                app:iconPadding="2dp"
+                app:iconSize="12dp"
+                app:iconTint="#D93644"
+                app:strokeWidth="0dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnChipVertical4"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="80dp"
+                android:layout_height="60dp"
+                android:outlineProvider="none"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="12dp"
+                android:text="Doações"
+                android:textColor="#D93644"
+                android:textColorLink="#D93644"
+                android:textSize="12dp"
+                app:cornerRadius="16dp"
+                app:icon="@drawable/amor"
+                app:iconGravity="top"
+                app:iconPadding="2dp"
+                app:iconSize="12dp"
+                app:iconTint="#D93644"
+                app:strokeWidth="0dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnChipVertical5"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="60dp"
+                android:outlineProvider="none"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="12dp"
+                android:text="Perfil"
+                android:textColor="#D93644"
+                android:textColorLink="#D93644"
+                android:textSize="12dp"
+                app:cornerRadius="16dp"
+                app:icon="@drawable/amor"
+                app:iconGravity="top"
+                app:iconPadding="2dp"
+                app:iconSize="12dp"
+                app:iconTint="#D93644"
+                app:strokeWidth="0dp" />
 
 
         </LinearLayout>

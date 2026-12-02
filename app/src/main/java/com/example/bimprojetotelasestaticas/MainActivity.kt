@@ -1,5 +1,7 @@
 package com.example.bimprojetotelasestaticas
 
+import android.annotation.SuppressLint
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import androidx.activity.enableEdgeToEdge
@@ -7,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.android.material.button.MaterialButton
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.GeoPoint
@@ -20,6 +23,8 @@ class MainActivity : AppCompatActivity() {
     private var indiceAtual = 0
     private lateinit var btAnterior : Button
     private lateinit var btProximo : Button
+    private lateinit var btnEventos : MaterialButton
+    private lateinit var btnMapa : MaterialButton
     // Lista dos pontos que terão marcador.
 // Para adicionar um local, basta incluir uma linha aqui.
     private var locais = listOf(
@@ -27,6 +32,7 @@ class MainActivity : AppCompatActivity() {
         Local("Paróquia Nossa Senhora", GeoPoint(-23.5613, -46.6560)),
         Local("Santuário Central", GeoPoint(-23.5475, -46.6361))
     )
+    @SuppressLint("MissingInflatedId")
     override fun onCreate(savedInstanceState: Bundle?) {
         // Precisa vir ANTES do setContentView
         Configuration.getInstance().userAgentValue = "BimProjetoTelasEstaticas/1.0"
@@ -37,6 +43,8 @@ class MainActivity : AppCompatActivity() {
 
         btAnterior = findViewById(R.id.btnAnterior)
         btProximo = findViewById(R.id.btnProximo)
+        btnEventos = findViewById(R.id.btnEventos)
+        btnMapa = findViewById(R.id.btnMapa)
         mapa = findViewById(R.id.mapa)
         mapa.setTileSource(TileSourceFactory.MAPNIK)
         mapa.setMultiTouchControls(true)             // permite pinça para zoom
@@ -70,6 +78,12 @@ class MainActivity : AppCompatActivity() {
         btProximo.setOnClickListener {
             mostrarLocal(indiceAtual + 1)
         }
+        btnEventos.setOnClickListener {
+            telaEventos();
+        }
+        btnMapa.setOnClickListener {
+            telaMapa();
+        }
 
         mostrarLocal(0)
 
@@ -99,5 +113,17 @@ class MainActivity : AppCompatActivity() {
     override fun onPause() {
         super.onPause()
         mapa.onPause()
+    }
+
+    private fun telaEventos(){
+        var tela: Intent
+        tela = Intent(this, telaEventos::class.java)
+        startActivity(tela)
+    }
+
+    private fun telaMapa(){
+        var tela: Intent
+        tela = Intent(this, MainActivity::class.java)
+        startActivity(tela)
     }
 }
