@@ -26,6 +26,7 @@ class Login : AppCompatActivity() {
         val campoUsuario = findViewById<EditText>(R.id.edtUsuario)
         val campoSenha = findViewById<EditText>(R.id.edtSenha)
         val botaoEntrar = findViewById<Button>(R.id.btnEntrar)
+        val botaoCriarConta = findViewById<Button>(R.id.btnCriarConta)
 
         botaoEntrar.setOnClickListener {
             val usuario = campoUsuario.text.toString().trim().lowercase()
@@ -48,6 +49,9 @@ class Login : AppCompatActivity() {
                     ).show()
                 }
             }
+        }
+        botaoCriarConta.setOnClickListener {
+            startActivity(Intent(this, Cadastro::class.java))
         }
     }
 }
