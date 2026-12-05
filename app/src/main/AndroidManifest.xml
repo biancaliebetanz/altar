@@ -5,6 +5,7 @@
     <!-- permissões do mapa -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <!-- fim -->
     <application
         android:allowBackup="true"
@@ -39,6 +40,10 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Cadastro"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
