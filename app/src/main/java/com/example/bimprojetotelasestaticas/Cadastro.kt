@@ -12,9 +12,16 @@ class Cadastro : AppCompatActivity() {
         setContentView(R.layout.activity_cadastro)
 
         val btnCadastrar = findViewById<Button>(R.id.btnCadastrar)
+        val btnFazerLogin = findViewById<Button>(R.id.btnFazerLogin)
 
         btnCadastrar.setOnClickListener {
             startActivity(Intent(this, Login::class.java))
+            finish()
+        }
+
+        btnFazerLogin.setOnClickListener {
+            startActivity(Intent(this, Login::class.java))
+            finish()
         }
     }
 }
